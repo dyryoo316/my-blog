@@ -112,6 +112,12 @@ div[role="main"]:has(#search-results) { background: transparent; box-shadow: non
 
 /* --- 글 목록: 시안 카드 (제목/설명 위, 본문 요약 아래, 검정 원형 버튼 오른쪽 아래) --- */
 .posts-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+/* 3열: 양옆 고정 상자(각 ~220px) 사이 폭이 충분한 화면에서만 홈 본문을 넓힘 */
+@media (min-width: 1340px) {
+  div[role="main"]:has(.posts-list) { max-width: min(1080px, calc(100vw - 460px)); }
+  div[role="main"]:has(.posts-list) > .row > div { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
+  .posts-list { grid-template-columns: repeat(3, 1fr); }
+}
 .post-preview,
 .post-preview:last-child {
   position: relative;
