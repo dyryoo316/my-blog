@@ -118,32 +118,7 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 </div>
 </section></div>
 
-<!-- 2. 논문 -->
-<div class="frame"><section class="slide">
-<header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
-<h1>이송 지연 위험을 추천 순위에 넣었을 때 무엇이 달라지는지 검증했습니다</h1>
-<p class="meta">졸업 논문 · 이송 시간을 고려한 뇌사자 간이식 수혜자 AI 추천 시뮬레이션 / 학술제 발표</p>
-<div class="body two">
-<div class="col" style="gap:10px">
-<div class="box r"><h2>문제</h2><p>현행 배분은 위중도(MELD)로 수혜자를 먼저 고르고 이송은 그 뒤에 봅니다. 이송이 늦으면 냉허혈시간이 늘지만, 이송 지연 위험을 추천 순위에 넣은 연구는 찾지 못했습니다.</p></div>
-<div><h2>연구 질문</h2>
-<div class="cards"><div class="card"><strong style="font-size:17px">RQ1 초과 감소</strong><span>8시간 초과가 얼마나 줄어드나</span></div><div class="card"><strong style="font-size:17px">RQ2 우선순위</strong><span>MELD 우선순위는 유지되나</span></div><div class="card"><strong style="font-size:17px">RQ3 AI 이득</strong><span>단순 거리 규칙보다 나은가</span></div></div></div>
-<div class="box"><h2>방법</h2>
-<p style="text-align:center;margin:4px 0"><b style="font-size:15px">AI 점수 = (1 − w) × 의학적 점수 + w × (1 − P(지연))</b></p>
-<ul><li>예측 모델 4종: Logistic Regression · Random Forest · XGBoost · LightGBM</li><li>비교군: MELD만 쓰는 규칙형, MELD 최상위 중 가장 가까운 후보를 고르는 거리 규칙</li><li>기증 1,000건 × 후보 8명, 이벤트 단위 7:3 분할, 10개 시드 반복 · 결과 변수 7개는 누수 방지로 제외</li><li>실제 배분·이송 기록은 접근할 수 없어 시뮬레이션으로 평가</li></ul></div>
-</div>
-<div class="col rule" style="gap:8px">
-<div><h2>결과</h2>
-<div class="cards"><div class="card g"><strong>12.2% → 1%↓</strong><span>8시간 초과율 (0.05~0.6%, w ≥ 0.1)</span></div><div class="card"><strong>39.93~40.00</strong><span>선택 환자 평균 MELD (규칙형 40.00)</span></div><div class="card"><strong>0.899~0.908</strong><span>지연 위험 예측 ROC-AUC</span></div></div></div>
-<div><h2>숫자를 그대로 믿지 않은 부분</h2><p>거리 규칙만으로도 초과율이 0.4%였습니다. 효과의 대부분은 AI가 아니라 <b class="k">'거리를 본 것'</b>에서 나왔고, AI의 추가 이득은 작다고 결론에 적었습니다.</p></div>
-<div><h2>한계</h2><ul><li>시뮬레이션의 거리–허혈 상관이 0.77로, 실제보다 이송 영향이 크게 들어갔을 수 있음</li><li>대기자 약 20%가 MELD 40점에 몰려 우선순위 유지가 쉽게 나타났을 수 있음</li></ul></div>
-<div><h2>현장 의견으로 방향을 다시 잡음</h2><p>논문 뒤 현장 실무자 의견을 받아 보니, 국내는 이송 거리가 짧아 순위 조정의 실효성이 작았습니다. 그래서 다음 연구는 '누구에게 줄까'에서 <b class="k">'언제 수술을 시작할까'</b>를 돕는 도착 시간 예측으로 옮겼습니다.</p></div>
-</div>
-</div>
-<footer><span>졸업 논문 · 모든 결과는 시뮬레이션 가정에 조건부</span><span>2</span></footer>
-</section></div>
-
-<!-- 3. 바이브로그 개요 -->
+<!-- 2. 바이브로그 개요 -->
 <div class="frame"><section class="slide">
 <header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
 <h1>요구사항 ID 하나가 문서에서 코드까지 같은 이름으로 따라가게 했습니다</h1>
@@ -183,10 +158,10 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <div><h2>기술</h2><p>Java 21 · Spring Boot 3.5 · Spring Data JPA · Spring Security · Thymeleaf · MySQL 8</p></div>
 </div>
 </div>
-<footer><span>바이브로그 · 팀 관계자 외 출입금지</span><span>3</span></footer>
+<footer><span>바이브로그 · 팀 관계자 외 출입금지</span><span>2</span></footer>
 </section></div>
 
-<!-- 4. 바이브로그 #476 -->
+<!-- 3. 바이브로그 #476 -->
 <div class="frame"><section class="slide">
 <header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
 <h1>활동 하나 추가에 44번 나가던 쿼리를 6번으로 줄였습니다</h1>
@@ -231,10 +206,10 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <div><h2>이어진 것</h2><p>2차 프로젝트에서 느린 기능을 만났을 때도 코드보다 쿼리 수를 먼저 셌고, 같은 묶어 읽기로 약 7,500번을 6번으로 줄였습니다.</p></div>
 </div>
 </div>
-<footer><span>바이브로그 · 수치는 발표 자료 기준</span><span>4</span></footer>
+<footer><span>바이브로그 · 수치는 발표 자료 기준</span><span>3</span></footer>
 </section></div>
 
-<!-- 5. 돌아올개 개요 -->
+<!-- 4. 돌아올개 개요 -->
 <div class="frame"><section class="slide">
 <header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
 <h1>재방문 시기를 직원 기억 대신 '오늘의 연락 목록'으로 바꿨습니다</h1>
@@ -265,10 +240,10 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <ul><li>문제 해결 01 · 규칙 저장 4.8초 → 0.14초 (성능)</li><li>문제 해결 02 · 회고를 팀 규칙으로, 지적은 비교로 (설계)</li><li>문제 해결 03 · 토큰 없이도 참여하는 QA·점검·평가 (협업)</li></ul></div>
 </div>
 </div>
-<footer><span>돌아올개 · 팀 다다익선</span><span>5</span></footer>
+<footer><span>돌아올개 · 팀 다다익선</span><span>4</span></footer>
 </section></div>
 
-<!-- 6. 돌아올개 #616 -->
+<!-- 5. 돌아올개 #616 -->
 <div class="frame"><section class="slide">
 <header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
 <h1>규칙 저장 때 4.8초 멈추던 화면을 0.14초로 줄였습니다</h1>
@@ -321,10 +296,10 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <div><h2>배운 점</h2><p>한 번 잰 30ms 차이로 잘못 고를 뻔했습니다. 5번씩 재 보니 같은 코드도 125~444ms로 흔들려, 체감 차이가 없으면 더 단순한 코드를 고릅니다.</p></div>
 </div>
 </div>
-<footer><span>돌아올개 · 수치는 팀 개발 환경에서 측정한 값</span><span>6</span></footer>
+<footer><span>돌아올개 · 수치는 팀 개발 환경에서 측정한 값</span><span>5</span></footer>
 </section></div>
 
-<!-- 7. 돌아올개 설계 -->
+<!-- 6. 돌아올개 설계 -->
 <div class="frame"><section class="slide">
 <header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
 <h1>회고는 팀 규칙으로, 스크롤 지적은 두 방식 비교로 풀었습니다</h1>
@@ -354,10 +329,10 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <p class="note">같은 데이터 · 1440×900 창에서 전후 비교</p>
 </div>
 </div>
-<footer><span>돌아올개 · 팀 다다익선</span><span>7</span></footer>
+<footer><span>돌아올개 · 팀 다다익선</span><span>6</span></footer>
 </section></div>
 
-<!-- 8. 돌아올개 협업 -->
+<!-- 7. 돌아올개 협업 -->
 <div class="frame"><section class="slide">
 <header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
 <h1>AI 토큰이 없어도 모두 참여하는 QA·점검·평가를 만들었습니다</h1>
@@ -371,7 +346,32 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 </div>
 <div class="box"><h2>1차 프로젝트에서 이어진 방식</h2><p>바이브로그 때 만든 논의판(선택지를 먼저 띄우고 회의에서 고름), 상의 안건(팀이 정할 것만 추려 당일 결정), QA 스킬과 매뉴얼(4명이 같은 순서로 QA)을 2차에서 다듬어 다시 썼습니다.</p></div>
 </div>
-<footer><span>돌아올개 · 팀 다다익선</span><span>8</span></footer>
+<footer><span>돌아올개 · 팀 다다익선</span><span>7</span></footer>
+</section></div>
+
+<!-- 8. 논문 -->
+<div class="frame"><section class="slide">
+<header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
+<h1>이송 지연 위험을 추천 순위에 넣었을 때 무엇이 달라지는지 검증했습니다</h1>
+<p class="meta">졸업 논문 · 이송 시간을 고려한 뇌사자 간이식 수혜자 AI 추천 시뮬레이션 / 학술제 발표</p>
+<div class="body two">
+<div class="col" style="gap:10px">
+<div class="box r"><h2>문제</h2><p>현행 배분은 위중도(MELD)로 수혜자를 먼저 고르고 이송은 그 뒤에 봅니다. 이송이 늦으면 냉허혈시간이 늘지만, 이송 지연 위험을 추천 순위에 넣은 연구는 찾지 못했습니다.</p></div>
+<div><h2>연구 질문</h2>
+<div class="cards"><div class="card"><strong style="font-size:17px">RQ1 초과 감소</strong><span>8시간 초과가 얼마나 줄어드나</span></div><div class="card"><strong style="font-size:17px">RQ2 우선순위</strong><span>MELD 우선순위는 유지되나</span></div><div class="card"><strong style="font-size:17px">RQ3 AI 이득</strong><span>단순 거리 규칙보다 나은가</span></div></div></div>
+<div class="box"><h2>방법</h2>
+<p style="text-align:center;margin:4px 0"><b style="font-size:15px">AI 점수 = (1 − w) × 의학적 점수 + w × (1 − P(지연))</b></p>
+<ul><li>예측 모델 4종: Logistic Regression · Random Forest · XGBoost · LightGBM</li><li>비교군: MELD만 쓰는 규칙형, MELD 최상위 중 가장 가까운 후보를 고르는 거리 규칙</li><li>기증 1,000건 × 후보 8명, 이벤트 단위 7:3 분할, 10개 시드 반복 · 결과 변수 7개는 누수 방지로 제외</li><li>실제 배분·이송 기록은 접근할 수 없어 시뮬레이션으로 평가</li></ul></div>
+</div>
+<div class="col rule" style="gap:8px">
+<div><h2>결과</h2>
+<div class="cards"><div class="card g"><strong>12.2% → 1%↓</strong><span>8시간 초과율 (0.05~0.6%, w ≥ 0.1)</span></div><div class="card"><strong>39.93~40.00</strong><span>선택 환자 평균 MELD (규칙형 40.00)</span></div><div class="card"><strong>0.899~0.908</strong><span>지연 위험 예측 ROC-AUC</span></div></div></div>
+<div><h2>숫자를 그대로 믿지 않은 부분</h2><p>거리 규칙만으로도 초과율이 0.4%였습니다. 효과의 대부분은 AI가 아니라 <b class="k">'거리를 본 것'</b>에서 나왔고, AI의 추가 이득은 작다고 결론에 적었습니다.</p></div>
+<div><h2>한계</h2><ul><li>시뮬레이션의 거리–허혈 상관이 0.77로, 실제보다 이송 영향이 크게 들어갔을 수 있음</li><li>대기자 약 20%가 MELD 40점에 몰려 우선순위 유지가 쉽게 나타났을 수 있음</li></ul></div>
+<div><h2>현장 의견으로 방향을 다시 잡음</h2><p>논문 뒤 현장 실무자 의견을 받아 보니, 국내는 이송 거리가 짧아 순위 조정의 실효성이 작았습니다. 그래서 다음 연구는 '누구에게 줄까'에서 <b class="k">'언제 수술을 시작할까'</b>를 돕는 도착 시간 예측으로 옮겼습니다.</p></div>
+</div>
+</div>
+<footer><span>졸업 논문 · 모든 결과는 시뮬레이션 가정에 조건부</span><span>8</span></footer>
 </section></div>
 
 <!-- 9. 마무리 -->
@@ -381,7 +381,7 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <div class="col" style="gap:18px">
 <p class="big" style="font-size:40px">감사합니다.</p>
 <p style="font-size:18px">기획에서 정한 것이 코드까지 이어지게 하고,<br>고친 것은 쿼리 수와 시간으로 확인하는 개발자가 되겠습니다.</p>
-<div class="cards" style="max-width:760px"><div class="card g"><strong style="font-size:18px">졸업 논문</strong><span>간이식 추천 시뮬레이션</span></div><div class="card"><strong style="font-size:18px">바이브로그</strong><span>AI 코딩 학습 LMS · PM + lesson 개발</span></div><div class="card"><strong style="font-size:18px">돌아올개</strong><span>동물병원 재방문 CRM · PM + 백엔드</span></div></div>
+<div class="cards" style="max-width:760px"><div class="card"><strong style="font-size:18px">바이브로그</strong><span>AI 코딩 학습 LMS · PM + lesson 개발</span></div><div class="card"><strong style="font-size:18px">돌아올개</strong><span>동물병원 재방문 CRM · PM + 백엔드</span></div><div class="card g"><strong style="font-size:18px">졸업 논문</strong><span>간이식 추천 시뮬레이션</span></div></div>
 </div>
 <div class="side">
 <div class="lab">연락처</div>

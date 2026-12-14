@@ -1,6 +1,6 @@
 ---
 layout: home
-title: 📖다연의 학습 BLOG
+title: DYRYOO
 list_title: 지금까지 쓴 글
 ---
 
