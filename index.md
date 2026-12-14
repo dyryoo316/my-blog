@@ -4,6 +4,50 @@ title: 📖다연의 학습 BLOG
 list_title: 지금까지 쓴 글
 ---
 
+<section class="landing" id="landing">
+  <h1>{{ page.title }}</h1>
+  <p class="landing-sub">배운 개념, 헷갈렸던 부분, 직접 겪은 에러 해결 과정을 기록합니다.</p>
+  <form class="landing-search" action="{{ '/search/' | relative_url }}" role="search">
+    <input type="search" name="q" placeholder="글 검색 (예: useEffect)" aria-label="글 검색">
+    <button type="submit">검색</button>
+  </form>
+  {% assign landing_projects = site.categories["Project"] %}
+  <div class="section-head">
+    <h2>지금까지의 기록</h2>
+    <a href="{{ '/portfolio/' | relative_url }}">포트폴리오 보기 →</a>
+  </div>
+  <div class="pcard-grid">
+    <div class="pcard green">
+      <span class="pcard-label">Bootcamp</span>
+      <div class="pcard-title">부트캠프 진행</div>
+      <p class="pcard-desc">2026.08.26 – 2027.02.16</p>
+      <div class="pcard-foot"><div><span class="pcard-caption" id="landing-day">진행률</span><span class="pcard-num" id="landing-percent">–</span></div><a class="pcard-go" href="#posts" aria-label="글 목록으로 이동">→</a></div>
+    </div>
+    <div class="pcard black">
+      <span class="pcard-label">Posts</span>
+      <div class="pcard-title">학습 노트</div>
+      <p class="pcard-desc">수업마다 정리한 개념과 문제 해결 기록</p>
+      <div class="pcard-foot"><div><span class="pcard-caption">작성한 글</span><span class="pcard-num">{{ site.posts.size }}편</span></div><a class="pcard-go" href="#posts" aria-label="글 목록으로 이동">→</a></div>
+    </div>
+    <div class="pcard purple">
+      <span class="pcard-label">Stack</span>
+      <div class="pcard-title">기술 태그</div>
+      <p class="pcard-desc">{% assign landing_tags = site.tags | sort %}{% for t in landing_tags limit:5 %}{{ t[0] }}{% unless forloop.last %} · {% endunless %}{% endfor %}{% if landing_tags.size > 5 %} 외{% endif %}</p>
+      <div class="pcard-foot"><div><span class="pcard-caption">태그</span><span class="pcard-num">{{ site.tags.size }}개</span></div><a class="pcard-go" href="{{ '/tags/' | relative_url }}" aria-label="태그별 글 목록으로 이동">→</a></div>
+    </div>
+    <div class="pcard yellow">
+      <span class="pcard-label">Portfolio</span>
+      <div class="pcard-title">포트폴리오</div>
+      <p class="pcard-desc">배운 기술과 프로젝트를 한 페이지에</p>
+      <div class="pcard-foot"><div><span class="pcard-caption">프로젝트 회고</span><span class="pcard-num">{{ landing_projects.size | default: 0 }}개</span></div><a class="pcard-go" href="{{ '/portfolio/' | relative_url }}" aria-label="포트폴리오로 이동">→</a></div>
+    </div>
+  </div>
+  <a class="landing-scroll" href="#posts">↓ 스크롤해서 글 보기</a>
+</section>
+
+<div id="posts"></div>
+
+
 <div class="left-dock" id="left-dock">
 
   <div class="profile-box">
@@ -634,5 +678,22 @@ var postDates = {};
   document.getElementById('bootcamp-progress-bar').style.width = percent + '%';
   document.getElementById('bootcamp-progress-label').textContent =
     dayCount + ' / ' + totalDays + '일 (' + percent + '%)';
+})();
+</script>
+
+<script>
+(function () {
+  var day = document.getElementById('bootcamp-day').textContent;
+  var label = document.getElementById('bootcamp-progress-label').textContent;
+  var m = label.match(/\((\d+)%\)/);
+  document.getElementById('landing-day').textContent = day;
+  if (m) document.getElementById('landing-percent').textContent = m[1] + '%';
+
+  var landing = document.getElementById('landing');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      document.body.classList.toggle('on-landing', entries[0].intersectionRatio > 0.4);
+    }, { threshold: [0, 0.4, 1] }).observe(landing);
+  }
 })();
 </script>

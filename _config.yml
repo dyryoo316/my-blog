@@ -18,6 +18,7 @@ navbar-links:
   글 목록: "tags/"
   프로젝트: "projects/"
   검색: "search/"
+  포트폴리오: "portfolio/"
 
 # 시안 스타일 덮어쓰기 (테마 CSS 뒤에 로드됨)
 site-css:

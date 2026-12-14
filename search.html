@@ -49,7 +49,16 @@ var searchData = [];
 
 fetch('{{ "/search.json" | relative_url }}')
   .then(function (res) { return res.json(); })
-  .then(function (data) { searchData = data; })
+  .then(function (data) {
+    searchData = data;
+    // 홈 랜딩 검색창에서 넘어온 검색어(?q=) 바로 검색
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      var input = document.getElementById('search-input');
+      input.value = q;
+      input.dispatchEvent(new Event('input'));
+    }
+  })
   .catch(function (err) {
     console.error('검색 데이터를 불러오지 못했어요:', err);
     document.getElementById('search-results').innerHTML =
