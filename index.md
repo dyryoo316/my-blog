@@ -5,8 +5,9 @@ list_title: 지금까지 쓴 글
 ---
 
 <section class="landing" id="landing">
-  <h1>{{ page.title }}</h1>
-  <p class="landing-sub">배운 개념, 헷갈렸던 부분, 직접 겪은 에러 해결 과정을 기록합니다.</p>
+  <span class="landing-eyebrow"><i aria-hidden="true"></i>DEV LOG · <span id="landing-eyebrow-day">부트캠프</span></span>
+  <h1>Learn, <span class="pill-word">Break</span>,<br><span class="hl">Fix</span> &amp; Write.</h1>
+  <p class="landing-sub">Java · Spring · React를 배우며 부딪힌 문제와 해결 과정을 기록하는 <strong>다연</strong>의 기술 블로그</p>
   <form class="landing-search" action="{{ '/search/' | relative_url }}" role="search">
     <input type="search" name="q" placeholder="글 검색 (예: useEffect)" aria-label="글 검색">
     <button type="submit">검색</button>
@@ -687,6 +688,7 @@ var postDates = {};
   var label = document.getElementById('bootcamp-progress-label').textContent;
   var m = label.match(/\((\d+)%\)/);
   document.getElementById('landing-day').textContent = day;
+  document.getElementById('landing-eyebrow-day').textContent = day;
   if (m) document.getElementById('landing-percent').textContent = m[1] + '%';
 
   var landing = document.getElementById('landing');
