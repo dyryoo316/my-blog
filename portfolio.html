@@ -1,95 +1,18 @@
 ---
-layout: page
-title: 포트폴리오
+layout: null
 permalink: /portfolio/
-comments: false
+sitemap: false
 ---
-
-{% comment %} 내용은 모두 블로그 데이터(글·태그·Project 카테고리)에서 자동으로 채워짐 {% endcomment %}
-{% assign pf_projects = site.categories["Project"] %}
-{% assign pf_tags = site.tags | sort %}
-{% assign pf_first = site.posts | last %}
-
-<div class="pf">
-
-  <section class="pf-hero">
-    <span class="pcard-label">Portfolio</span>
-    <h1>다연</h1>
-    <p>부트캠프(2026.08.26 – 2027.02.16)에서 배운 개념과 문제 해결 과정을 매일 기록하고 있습니다.</p>
-    <div class="pf-actions">
-      <a class="btn-pill dark" href="https://github.com/dyryoo316" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="btn-pill" href="{{ '/assets/portfolio/ryudayeon-portfolio.pdf' | relative_url }}" target="_blank" rel="noopener">포트폴리오 PDF ↓</a>
-      <a class="btn-pill" href="mailto:dyryoo316@gmail.com">Email</a>
-      <a class="btn-pill" href="{{ '/' | relative_url }}">블로그 글 보기</a>
-    </div>
-  </section>
-
-  <div class="section-head" id="slides"><h2>포트폴리오 장표</h2><a href="{{ '/assets/portfolio/slides.html' | relative_url }}" target="_blank" rel="noopener">새 창에서 크게 보기 →</a></div>
-  <div class="pf-slides">
-    <iframe src="{{ '/assets/portfolio/slides.html' | relative_url }}" title="류다연 포트폴리오 장표 9장" loading="lazy"></iframe>
-  </div>
-  <style>
-    .pf-slides { border-radius: 18px; overflow: hidden; background: #e9e9e6; margin-bottom: 2.5rem; }
-    .pf-slides iframe { display: block; width: 100%; height: min(80vh, 760px); border: 0; }
-  </style>
-
-  <div class="section-head"><h2>한눈에 보기</h2></div>
-  <div class="pcard-grid">
-    <div class="pcard green">
-      <span class="pcard-label">Posts</span>
-      <div class="pcard-title">학습 노트</div>
-      <p class="pcard-desc">수업마다 정리한 개념과 문제 해결 기록</p>
-      <div class="pcard-foot"><div><span class="pcard-caption">작성한 글</span><span class="pcard-num">{{ site.posts.size }}편</span></div><a class="pcard-go" href="{{ '/' | relative_url }}#posts" aria-label="글 목록으로 이동">→</a></div>
-    </div>
-    <div class="pcard black">
-      <span class="pcard-label">Stack</span>
-      <div class="pcard-title">다룬 기술</div>
-      <p class="pcard-desc">글에 붙은 기술 태그 기준</p>
-      <div class="pcard-foot"><div><span class="pcard-caption">기술 태그</span><span class="pcard-num">{{ site.tags.size }}개</span></div><a class="pcard-go" href="#skills" aria-label="기술 목록으로 이동">→</a></div>
-    </div>
-    <div class="pcard purple">
-      <span class="pcard-label">Project</span>
-      <div class="pcard-title">프로젝트 회고</div>
-      <p class="pcard-desc">모듈 진행 과정과 회고</p>
-      <div class="pcard-foot"><div><span class="pcard-caption">회고 글</span><span class="pcard-num">{{ pf_projects.size | default: 0 }}개</span></div><a class="pcard-go" href="{{ '/projects/' | relative_url }}" aria-label="프로젝트 페이지로 이동">→</a></div>
-    </div>
-    <div class="pcard yellow">
-      <span class="pcard-label">Since</span>
-      <div class="pcard-title">기록 시작</div>
-      <p class="pcard-desc">첫 글: {{ pf_first.title }}</p>
-      <div class="pcard-foot"><div><span class="pcard-caption">첫 글 작성일</span><span class="pcard-num">{{ pf_first.date | date: "%Y.%m.%d" }}</span></div><a class="pcard-go" href="{{ pf_first.url | relative_url }}" aria-label="첫 글 읽기">→</a></div>
-    </div>
-  </div>
-
-  <div class="section-head" id="skills"><h2>기술 스택</h2><a href="{{ '/tags/' | relative_url }}">태그별 글 →</a></div>
-  <div class="pf-skills">
-    {% for t in pf_tags %}
-      <a class="pf-skill" href="{{ '/search/' | relative_url }}?q={{ t[0] | url_encode }}">{{ t[0] }} <span>글 {{ t[1].size }}편</span></a>
-    {% endfor %}
-  </div>
-
-  {% if pf_projects and pf_projects.size > 0 %}
-  <div class="section-head"><h2>프로젝트</h2><a href="{{ '/projects/' | relative_url }}">전체 보기 →</a></div>
-  <ul class="pcard-grid pcard-cycle">
-    {% for post in pf_projects %}
-      <li class="pcard">
-        <span class="pcard-label">Project{% for tag in post.tags %} · {{ tag }}{% endfor %}</span>
-        <div class="pcard-title">{{ post.title }}</div>
-        <div class="pcard-foot"><div><span class="pcard-caption">작성일</span><span class="pcard-num" style="font-size:1.05rem">{{ post.date | date: "%Y-%m-%d" }}</span></div><a class="pcard-go" href="{{ post.url | relative_url }}" aria-label="{{ post.title }} 읽기">→</a></div>
-      </li>
-    {% endfor %}
-  </ul>
-  {% endif %}
-
-  <div class="section-head"><h2>최근 학습 기록</h2><a href="{{ '/' | relative_url }}#posts">전체 글 →</a></div>
-  <ul class="pcard-grid pcard-cycle">
-    {% for post in site.posts limit:8 %}
-      <li class="pcard">
-        <span class="pcard-label">{{ post.tags | join: " · " }}</span>
-        <div class="pcard-title">{{ post.title }}</div>
-        <div class="pcard-foot"><div><span class="pcard-caption">작성일</span><span class="pcard-num" style="font-size:1.05rem">{{ post.date | date: "%Y-%m-%d" }}</span></div><a class="pcard-go" href="{{ post.url | relative_url }}" aria-label="{{ post.title }} 읽기">→</a></div>
-      </li>
-    {% endfor %}
-  </ul>
-
-</div>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>포트폴리오로 이동</title>
+<meta http-equiv="refresh" content="0; url=https://dyryoo316.github.io/portfolio/">
+<link rel="canonical" href="https://dyryoo316.github.io/portfolio/">
+</head>
+<body>
+<!-- 포트폴리오는 별도 저장소(dyryoo316/portfolio)로 옮겼다. 예전 링크용 이동 페이지 -->
+<p><a href="https://dyryoo316.github.io/portfolio/">포트폴리오 페이지로 이동</a></p>
+</body>
+</html>

@@ -15,7 +15,7 @@ list_title: 지금까지 쓴 글
   {% assign landing_projects = site.categories["Project"] %}
   <div class="section-head">
     <h2>지금까지의 기록</h2>
-    <a href="{{ '/portfolio/' | relative_url }}">포트폴리오 보기 →</a>
+    <a href="https://dyryoo316.github.io/portfolio/">포트폴리오 보기 →</a>
   </div>
   <div class="pcard-grid">
     <div class="pcard green">
@@ -40,7 +40,7 @@ list_title: 지금까지 쓴 글
       <span class="pcard-label">Portfolio</span>
       <div class="pcard-title">포트폴리오</div>
       <p class="pcard-desc">배운 기술과 프로젝트를 한 페이지에</p>
-      <div class="pcard-foot"><div><span class="pcard-caption">프로젝트 회고</span><span class="pcard-num">{{ landing_projects.size | default: 0 }}개</span></div><a class="pcard-go" href="{{ '/portfolio/' | relative_url }}" aria-label="포트폴리오로 이동">→</a></div>
+      <div class="pcard-foot"><div><span class="pcard-caption">프로젝트 회고</span><span class="pcard-num">{{ landing_projects.size | default: 0 }}개</span></div><a class="pcard-go" href="https://dyryoo316.github.io/portfolio/" aria-label="포트폴리오로 이동">→</a></div>
     </div>
   </div>
   <a class="landing-scroll" href="#posts">↓ 스크롤해서 글 보기</a>
