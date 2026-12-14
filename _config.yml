@@ -26,3 +26,7 @@ site-css:
 # Mermaid 다이어그램 렌더링 (```mermaid 코드 블록 -> 다이어그램)
 site-js:
   - "/assets/js/mermaid-init.js"
+
+# 디자인 시안 이미지 (사이트에 게시하지 않음)
+exclude:
+  - reference
