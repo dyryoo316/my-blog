@@ -51,7 +51,7 @@ list_title: 지금까지 쓴 글
 }
 .pet-count {
   font-size: 0.75rem;
-  color: #718096;
+  color: #6b6b6b;
   margin-top: 2px;
 }
 
@@ -82,11 +82,11 @@ list_title: 지금까지 쓴 글
   left: 20px;
   width: 180px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 1px solid #e4e4e0;
+  border-radius: 20px;
   padding: 16px;
   text-align: center;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: none;
   z-index: 900;
 }
 .profile-img {
@@ -102,7 +102,7 @@ list_title: 지금까지 쓴 글
 }
 .profile-bio {
   font-size: 0.8rem;
-  color: #718096;
+  color: #6b6b6b;
   margin: 0 0 10px;
 }
 .profile-links {
@@ -112,11 +112,15 @@ list_title: 지금까지 쓴 글
   font-size: 0.8rem;
 }
 .profile-links a {
-  color: #2d3748;
+  color: #111111;
   text-decoration: none;
+  border: 1px solid #111111;
+  border-radius: 999px;
+  padding: 4px 0;
 }
 .profile-links a:hover {
-  text-decoration: underline;
+  background: #111111;
+  color: #ffffff;
 }
 
 .calendar-box {
@@ -125,10 +129,10 @@ list_title: 지금까지 쓴 글
   left: 20px;
   width: 180px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 1px solid #e4e4e0;
+  border-radius: 20px;
   padding: 14px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: none;
   z-index: 900;
   font-size: 0.75rem;
 }
@@ -154,22 +158,22 @@ list_title: 지금까지 쓴 글
   position: relative;
 }
 .cal-day-label {
-  color: #a0aec0;
+  color: #8a8a8a;
   font-size: 0.7rem;
 }
 .cal-day {
   padding: 4px 0;
   border-radius: 4px;
-  color: #cbd5e0;
+  color: #c8c8c4;
 }
 .cal-day.has-post {
-  background: #2d3748;
-  color: #ffffff;
+  background: #e4f6a0;
+  color: #111111;
   cursor: pointer;
   font-weight: bold;
 }
 .cal-day.has-post:hover {
-  background: #4a5568;
+  background: #d4ef6a;
 }
 .cal-day.empty {
   visibility: hidden;
@@ -177,7 +181,7 @@ list_title: 지금까지 쓴 글
 .cal-popup {
   position: absolute;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e4e4e0;
   border-radius: 6px;
   padding: 8px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.15);
@@ -187,7 +191,7 @@ list_title: 지금까지 쓴 글
 }
 .cal-popup a {
   display: block;
-  color: #2d3748;
+  color: #111111;
   text-decoration: none;
   padding: 4px 2px;
   white-space: nowrap;
@@ -238,7 +242,7 @@ list_title: 지금까지 쓴 글
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: #2d3748;
+    background: #111111;
     color: #fff;
     border: none;
     font-size: 1.3rem;
@@ -482,10 +486,10 @@ var postDates = {};
   max-height: 320px;
   overflow-y: auto;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border: 1px solid #e4e4e0;
+  border-radius: 20px;
   padding: 12px 16px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: none;
   font-size: 0.85rem;
   z-index: 900;
 }
@@ -503,7 +507,7 @@ var postDates = {};
   outline: none;
 }
 .corner-tag-count {
-  color: #a0aec0;
+  color: #8a8a8a;
   font-weight: normal;
   font-size: 0.8rem;
 }
@@ -517,7 +521,7 @@ var postDates = {};
   line-height: 1.3;
 }
 .corner-tag-posts a {
-  color: #2d3748;
+  color: #111111;
   text-decoration: none;
 }
 .corner-tag-posts a:hover {
@@ -547,7 +551,7 @@ var postDates = {};
   width: 100%;
   max-width: 400px;
   height: 14px;
-  background: #e2e8f0;
+  background: #e4e4e0;
   border-radius: 7px;
   overflow: hidden;
   margin: 10px 0 4px;
@@ -555,12 +559,12 @@ var postDates = {};
 .progress-bar {
   height: 100%;
   width: 0%;
-  background: #2d3748;
+  background: #d4ef6a;
   transition: width 0.6s ease;
 }
 .progress-label {
   font-size: 0.85rem;
-  color: #4a5568;
+  color: #333333;
 }
 </style>
 

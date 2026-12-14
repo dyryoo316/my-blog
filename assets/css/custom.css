@@ -1,0 +1,177 @@
+/* 참고 시안 느낌: 흰 카드 + 큰 헤드라인 + 라임 포인트 + 검정 pill */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+:root {
+  --ink: #111111;
+  --muted: #6b6b6b;
+  --line: #e4e4e0;
+  --bg: #f1f1ef;
+  --card: #ffffff;
+  --lime: #e4f6a0;
+  --lime-strong: #d4ef6a;
+  --radius: 24px;
+  --font: "Pretendard", "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  letter-spacing: -0.01em;
+}
+h1, h2, h3, h4, h5, h6,
+.post-preview a,
+.navbar-custom,
+.pagination .page-item .page-link,
+.intro-header .page-heading .page-subheading,
+.intro-header .post-heading .post-subheading,
+.post-preview .post-meta,
+.post-heading .post-meta {
+  font-family: var(--font);
+}
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; }
+a { color: var(--ink); text-decoration-color: var(--lime-strong); text-underline-offset: 3px; }
+a:hover, a:focus { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+::selection { background: var(--lime); color: var(--ink); }
+
+/* --- Navbar: 흰 바, pill 메뉴 --- */
+.navbar-custom {
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar-custom .navbar-brand,
+.navbar-custom .navbar-nav .nav-link {
+  color: var(--ink);
+  font-weight: 600;
+}
+.navbar-custom .navbar-brand { font-weight: 800; letter-spacing: -0.02em; }
+.navbar-custom .navbar-nav .nav-item { text-transform: none; font-size: 0.9rem; letter-spacing: 0; }
+@media (min-width: 1200px) {
+  .navbar-custom .navbar-nav .nav-link {
+    margin: 0.5rem 0.15rem;
+    padding: 0.35rem 1rem !important;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: border-color .2s, background .2s;
+  }
+  .navbar-custom .navbar-nav .nav-link:hover { border-color: var(--ink); }
+  .navbar-custom .navbar-nav .nav-item:last-child .nav-link {
+    background: var(--ink);
+    color: #fff;
+  }
+  .navbar-custom .navbar-nav .nav-item:last-child .nav-link:hover { background: #333; }
+}
+
+/* --- 헤더: 큰 헤드라인 --- */
+.intro-header .page-heading,
+.intro-header .post-heading { text-align: left; }
+.intro-header .page-heading h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.intro-header .post-heading h1 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.intro-header hr.small { display: none; }
+.intro-header .page-heading .page-subheading,
+.intro-header .post-heading .post-subheading {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+}
+.post-heading .post-meta { font-style: normal; font-size: 0.95rem; color: var(--muted); }
+
+/* --- 본문 영역을 흰 카드로 (page/home: div[role=main], post: article) --- */
+div[role="main"],
+article.blog-post {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 768px) {
+  div[role="main"], article.blog-post { padding: 2.5rem 3rem; }
+}
+
+/* --- 글 목록: 카드형 --- */
+.posts-list { display: grid; gap: 14px; }
+.post-preview,
+.post-preview:last-child {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.post-preview:hover {
+  background: var(--lime);
+  border-color: var(--lime-strong);
+  transform: translateY(-2px);
+}
+.post-preview a:hover, .post-preview a:focus { color: var(--ink); }
+.post-preview .post-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
+.post-preview .post-meta { font-style: normal; font-size: 0.85rem; color: var(--muted); }
+.post-preview .post-entry { font-size: 0.98rem; color: #333; }
+.post-preview .post-read-more { font-weight: 600; }
+
+/* --- 태그: pill --- */
+.blog-tags a {
+  display: inline-block;
+  padding: 0.15rem 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+.blog-tags a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* --- 페이지네이션 --- */
+.pagination .page-item .page-link {
+  border-radius: 999px !important;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.pagination .page-item .page-link:hover,
+.pagination .page-item .page-link:focus {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* --- 글 본문 --- */
+.blog-post { font-size: 1.05rem; line-height: 1.8; }
+.blog-post h2 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.blog-post blockquote {
+  font-style: normal;
+  color: var(--ink);
+  background: var(--lime);
+  border-left: 0;
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+}
+.blog-post img { border-radius: 16px; }
+table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+table tr th { background: var(--ink); color: #fff; border: 0; }
+table tr td { border: 0; border-top: 1px solid var(--line); }
+table tr:nth-child(2n) { background: #fafaf7; }
+code { border-radius: 6px; }
+pre, .highlight pre, .highlight > pre { border-radius: 16px; }
+
+/* --- 푸터 --- */
+footer { background: transparent; border-top: 0; }
+footer .copyright, footer .theme-by, footer p.text-muted { color: var(--muted); }
+footer a { color: var(--ink); }
