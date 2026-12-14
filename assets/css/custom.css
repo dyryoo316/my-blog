@@ -108,7 +108,8 @@ article.blog-post {
 div[role="main"]:has(.posts-list),
 div[role="main"]:has(.tag-list),
 div[role="main"]:has(.project-list),
-div[role="main"]:has(#search-results) { background: transparent; box-shadow: none; padding-left: 15px; padding-right: 15px; }
+div[role="main"]:has(#search-results),
+div[role="main"]:has(.project-empty) { background: transparent; box-shadow: none; padding-left: 15px; padding-right: 15px; }
 
 /* --- 글 목록: 시안 카드 (제목/설명 위, 본문 요약 아래, 검정 원형 버튼 오른쪽 아래) --- */
 .posts-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
@@ -346,7 +347,8 @@ body.on-landing #mobile-dock-toggle { opacity: 0; pointer-events: none; }
 .pf-hero p { font-size: 1.1rem; color: #333; max-width: 640px; margin: 0 0 1.6rem; }
 .pf-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .pf-skill { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.2rem; border-radius: 16px; background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font-weight: 700; }
-.pf-skill span { font-weight: 500; color: var(--muted); font-size: .85rem; }
+.pf-skill { gap: 8px; }
+.pf-skill span { white-space: nowrap; font-weight: 500; color: var(--muted); font-size: .85rem; }
 .pf-skill:hover { text-decoration: none; color: var(--ink); transform: translateY(-2px); }
 .pf-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
 .pf-empty { color: var(--muted); }
@@ -371,3 +373,11 @@ body #search-results li a::after { content: ""; position: absolute; inset: 0; }
 body #search-results .search-snippet { margin-top: auto; padding-top: .8rem; border-top: 1px solid rgba(127,127,127,.3); color: #333; }
 body #search-results li:only-child:not(:has(a)) { background: var(--card); box-shadow: var(--shadow); color: var(--muted); min-height: 0; }
 body #search-input { max-width: 520px; margin-bottom: 24px; border: 1.5px solid var(--ink); box-shadow: none; }
+
+/* 프로젝트·검색: 제목 줄과 카드 줄을 같은 폭으로 */
+@media (min-width: 1200px) {
+  body:has(.project-list, .project-empty, #search-results) .intro-header .container-md,
+  div[role="main"]:has(.project-list, .project-empty, #search-results) { max-width: 1180px; }
+  body:has(.project-list, .project-empty, #search-results) .intro-header .container-md > .row > div,
+  div[role="main"]:has(.project-empty) > .row > div { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
+}
