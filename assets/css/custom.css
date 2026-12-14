@@ -229,7 +229,7 @@ body #search-input { border: 0; box-shadow: var(--shadow); padding: 12px 20px; }
 }
 
 /* --- 글 본문 --- */
-/* 글 페이지: 본문·제목 폭 넓힘 (테마 기본 col-xl-8 → 1100px까지) */
+/* 글 페이지: 본문·제목 폭 넓힘 (테마 기본 col-xl-8 → 최대 1180px) */
 @media (min-width: 1200px) {
   .container-md:has(article.blog-post),
   .intro-header .container-md:has(.post-heading) { max-width: 1180px; }
