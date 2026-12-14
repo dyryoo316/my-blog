@@ -1,4 +1,4 @@
-title: 다연의 학습 노트
+title: DYRYOO
 remote_theme: daattali/beautiful-jekyll@6.0.1
 baseurl: "/my-blog"
 
@@ -27,6 +27,7 @@ site-css:
 # Mermaid 다이어그램 렌더링 (```mermaid 코드 블록 -> 다이어그램)
 site-js:
   - "/assets/js/mermaid-init.js"
+  - "/assets/js/scroll-reveal.js"
 
 # 디자인 시안 이미지 (사이트에 게시하지 않음)
 exclude:

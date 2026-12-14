@@ -398,3 +398,12 @@ body #search-input { max-width: 520px; margin-bottom: 24px; border: 1.5px solid 
   body:has(.project-list, .project-empty, #search-results) .intro-header .container-md > .row > div,
   div[role="main"]:has(.project-empty) > .row > div { flex: 0 0 100%; max-width: 100%; margin-left: 0; }
 }
+
+/* 스크롤 등장 효과 (assets/js/scroll-reveal.js가 클래스를 붙임) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+.reveal.is-visible { opacity: 1; transform: none; }
