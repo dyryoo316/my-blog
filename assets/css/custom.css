@@ -407,3 +407,23 @@ body #search-input { max-width: 520px; margin-bottom: 24px; border: 1.5px solid 
   transition-delay: var(--reveal-delay, 0s);
 }
 .reveal.is-visible { opacity: 1; transform: none; }
+
+/* 랜딩: 100% 배율 노트북(1536×730)에서도 카드까지 한 화면에 들어오게 세로 간격을 화면 높이(vh)에 맞춤 */
+.landing { padding-top: clamp(3rem, 7vh, 6rem); padding-bottom: clamp(1rem, 2.5vh, 3rem); }
+.landing-eyebrow { margin-bottom: clamp(.8rem, 2.4vh, 1.6rem); }
+.landing h1 { font-size: clamp(2.6rem, min(8.5vw, 9.6vh), 6.6rem); }
+.landing-sub { margin: clamp(.7rem, 2vh, 1.6rem) auto clamp(.9rem, 2.4vh, 2rem); }
+.landing-search { margin-bottom: 0; }
+.landing-scroll { margin-top: clamp(.6rem, 2vh, 2.5rem); }
+@media (max-height: 700px) { .landing-scroll { display: none; } }
+/* "지금까지의 기록" 카드 크게 */
+.landing .section-head { margin: clamp(1.2rem, 3.6vh, 3.5rem) 0 clamp(.8rem, 2vh, 1.2rem); }
+.landing .section-head h2 { font-size: clamp(1.6rem, 3.6vh, 2.1rem); }
+.landing .section-head a { font-size: 1.05rem; }
+.landing .pcard-grid { gap: 20px; }
+.landing .pcard { min-height: clamp(160px, 23vh, 250px); padding: 1.15rem 1.4rem 1.05rem; border-radius: 22px; }
+.landing .pcard-label { font-size: .75rem; }
+.landing .pcard-title { font-size: 1.4rem; margin: .4rem 0 .3rem; }
+.landing .pcard-desc { font-size: .92rem; }
+.landing .pcard-caption { font-size: .8rem; }
+.landing .pcard-num { font-size: 2.1rem; }
