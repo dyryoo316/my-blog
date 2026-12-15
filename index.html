@@ -4,7 +4,7 @@ title: DYRYOO
 list_title: 지금까지 쓴 글
 ---
 
-<section class="landing" id="landing">
+<section class="landing" id="landing"{% if paginator.page > 1 %} style="display:none"{% endif %}>
   <span class="landing-eyebrow"><i aria-hidden="true"></i>DEV LOG · <span id="landing-eyebrow-day">부트캠프</span></span>
   <h1>Learn, <span class="pill-word">Break</span>,<br><span class="hl">Fix</span> &amp; Write.</h1>
   <p class="landing-sub">Java · Spring · React를 배우며 부딪힌 문제와 해결 과정을 기록하는 <strong>다연</strong>의 기술 블로그</p>
@@ -580,11 +580,13 @@ var postDates = {};
 </style>
 
 
-부트캠프에서 배운 내용을 매일 정리하는 개발 학습 블로그입니다 ✍️<br>
-배운 개념, 헷갈렸던 부분, 직접 겪은 에러 해결 과정을 정리해서 올립니다.
+<p>부트캠프에서 배운 내용을 매일 정리하는 개발 학습 블로그입니다 ✍️<br>
+배운 개념, 헷갈렸던 부분, 직접 겪은 에러 해결 과정을 정리해서 올립니다.</p>
 
-- 배운 것: Git, GitHub, Markdown
-- 지금 하는 것:🏕️<span id="bootcamp-day">계산 중...</span>
+<ul>
+  <li>배운 것: Git, GitHub, Markdown</li>
+  <li>지금 하는 것:🏕️<span id="bootcamp-day">계산 중...</span></li>
+</ul>
 
 <div class="progress-wrap">
   <div class="progress-bar" id="bootcamp-progress-bar"></div>

@@ -2,6 +2,12 @@ title: DYRYOO
 remote_theme: daattali/beautiful-jekyll@6.0.1
 baseurl: "/my-blog"
 
+# 홈 글 목록 페이지 나누기 (index.html에서만 동작)
+paginate: 9
+plugins:
+  - jekyll-remote-theme
+  - jekyll-paginate
+
 # --- 색상 설정 추가 ---
 # 1. 상단 네비게이션바 (메뉴바)
 navbar-col: "#ffffff"         # 상단바 배경색
