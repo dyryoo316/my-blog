@@ -4,7 +4,7 @@
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   var els = document.querySelectorAll(
-    ".landing > *, .section-head, .pcard, .post-preview, .pf > section, .pf-slides, .blog-post > *"
+    ".landing > *, .section-head, .pcard, .post-preview, .series-card, .pf > section, .pf-slides, .blog-post > *"
   );
   if (els.length === 0) return;
 

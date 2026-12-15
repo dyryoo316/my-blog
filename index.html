@@ -701,3 +701,40 @@ var postDates = {};
   }
 })();
 </script>
+
+{% if paginator.page == 1 %}
+<section class="series">
+  <div class="section-head"><h2>최근 글</h2><a href="{{ '/tags/' | relative_url }}">글 전체 보기 →</a></div>
+  <ul class="series-grid">
+    {% for post in site.posts limit:3 %}
+    <li class="series-card">
+      <a href="{{ post.url | relative_url }}">
+        <div class="series-tile">{{ post.categories.first | default: "Post" }}</div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.subtitle | default: post.excerpt | strip_html | truncate: 70 }}</p>
+        <span class="series-pill">{{ post.date | date: "%Y.%m.%d" }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% assign home_projects = site.categories["Project"] %}
+{% if home_projects %}
+<section class="series">
+  <div class="section-head"><h2>프로젝트</h2><a href="{{ '/projects/' | relative_url }}">프로젝트 전체 보기 →</a></div>
+  <ul class="series-grid">
+    {% for post in home_projects limit:3 %}
+    <li class="series-card">
+      <a href="{{ post.url | relative_url }}">
+        <div class="series-tile">{{ post.tags.first | default: "Project" }}</div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.subtitle | default: post.excerpt | strip_html | truncate: 70 }}</p>
+        <span class="series-pill">{{ post.tags | join: " · " | default: "Project" }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endif %}
