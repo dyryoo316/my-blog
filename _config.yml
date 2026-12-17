@@ -38,3 +38,10 @@ site-js:
 # 디자인 시안 이미지 (사이트에 게시하지 않음)
 exclude:
   - reference
+
+# 모든 페이지 <head>에 탭 아이콘(favicon.ico) 넣기: 테마 6.0.1에 favicon 설정이 없어서 head-extra로 넣음
+defaults:
+  - scope:
+      path: ""
+    values:
+      head-extra: ["favicon.html"]
