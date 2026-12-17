@@ -15,7 +15,7 @@ tags: [AI]
 | 제목 | 이송 시간을 고려한 뇌사자 간이식 수혜자 AI 추천 시뮬레이션 |
 | 영문 제목 | Transport-Aware AI Recommendation for Deceased-Donor Liver Allocation: A Simulation Study |
 | 실린 곳 | 빅데이터인공지능 2026 전공학술제 논문집 |
-| 전문 | [논문 PDF 받기 ↓](https://dyryoo316.github.io/portfolio/ryudayeon-thesis.pdf) |
+| 전문 | [논문 PDF 받기 ↓](https://dyryoo316.github.io/portfolio/ryoodayeon-thesis.pdf) |
 
 ## 문제 상황 (Task)
 
