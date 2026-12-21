@@ -20,6 +20,20 @@ tags: [API]
 /entity/reservations
 ```
 
+수업에서 본 Swagger 명세서 화면이다. 설명에 "기획자, QA, 프론트, 백엔드 개발자들이 확인하는 명세서"라고 적혀 있다. 개발자끼리만 보는 문서가 아니라, 같은 기능을 다루는 모든 사람이 함께 보는 계약서라는 뜻이다.
+
+![예매 API 명세서 Swagger 화면. response-controller 아래에 GET, PUT, DELETE /entity/reservations/{reservationNo} 와 GET, POST /entity/reservations 다섯 개의 엔드포인트가 있다]({{ site.baseurl }}/assets/images/2026-12-15-swagger-reservation-api.webp)
+
+| 메서드 | 주소 | 의미 |
+|--------|------|------|
+| GET | `/entity/reservations` | 예매 목록 조회 |
+| POST | `/entity/reservations` | 예매 생성 |
+| GET | `/entity/reservations/{reservationNo}` | 예매 한 건 조회 |
+| PUT | `/entity/reservations/{reservationNo}` | 예매 수정 |
+| DELETE | `/entity/reservations/{reservationNo}` | 예매 삭제 |
+
+이 글에서는 오전에 다룬 GET과 POST를 정리한다.
+
 ## 문제 상황 (Task)
 
 - 같은 `/entity/reservations` 주소인데, **조회**와 **생성**은 어떻게 구분하는가?
@@ -74,3 +88,16 @@ GET은 데이터를 **가져오는** 요청이라, 무엇을 가져올지를 URL
 - GET은 PK나 QueryString을 **URL에** 담아 조회하고, POST는 자원을 **생성**한다.
 - 같은 주소라도 메서드에 따라 의미가 달라진다.
 - 문서 도구는 상황에 따라 고른다. 코드와 맞춰 두려면 Swagger, 배포 전에 팀이 함께 쓰려면 Postman.
+
+## 더 학습하면 좋은 개념
+
+- **REST** — 주소는 자원을, 메서드는 행동을 나타내는 설계 방식이다. 같은 `/entity/reservations`가 메서드에 따라 의미가 바뀌는 이유가 여기서 나온다.
+- **PathVariable vs RequestParam** — Spring에서 PK 경로 값과 QueryString 값을 받는 방법이다. 프론트가 URL에 담은 값을 백엔드가 어떻게 꺼내는지 연결해서 볼 수 있다.
+- **멱등성(Idempotency)** — 같은 요청을 여러 번 보내도 결과가 같은지에 대한 개념이다. GET은 멱등이고 POST는 아니라서, POST를 두 번 보내면 예매가 두 건 생길 수 있다.
+- **HTTP 상태 코드** — 조회 성공(200), 생성 성공(201), 없음(404)처럼 응답 결과를 약속하는 방법이다. 계약서에는 요청뿐 아니라 응답도 들어간다.
+
+## 참고 자료
+
+- [MDN - HTTP 요청 메서드](https://developer.mozilla.org/ko/docs/Web/HTTP/Methods)
+- [MDN - 멱등성](https://developer.mozilla.org/ko/docs/Glossary/Idempotent)
+- [springdoc-openapi 공식 문서](https://springdoc.org/)
