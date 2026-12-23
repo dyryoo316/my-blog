@@ -126,17 +126,11 @@ Counter는 계속 늘어나기만 하는 값이다. 그래서 그대로 그리�
 
 ### 3. 여러 서버는 어떻게 소통하나
 
-수업에서 강조한 것은 문법 암기보다 **서버들이 유기적으로 어떻게 소통하는지** 이해하는 것이었다. 프로젝트에 넣으면 전체 구조는 이렇다. 화살표는 **요청을 보내는 방향**이다.
+수업에서 강조한 것은 문법 암기보다 **서버들이 유기적으로 어떻게 소통하는지** 이해하는 것이었다. 프로젝트에 넣으면 전체 구조는 이렇다.
 
-```mermaid
-flowchart LR
-    FE["Front<br/>Next 3000 / React 5173"] -->|API 요청| BE["Spring Boot<br/>API 8080 / Actuator 8081"]
-    BE -->|SQL| DB[("MySQL 3306")]
-    BE -->|AI 기능 요청| AI["FastAPI"]
-    P["Prometheus 9090"] -->|"5초마다 수집"| BE
-    G["Grafana 3000"] -->|PromQL 조회| P
-    K["k6"] -->|가상 유저의 요청| BE
-```
+![수업에서 그린 프로젝트 구조. Front Server(Next 3000, React 5173), Back Server(Spring 8080), DB Server(MySQL 3306)가 요청과 응답을 주고받고, Back Server에서 FastAPI와 Prometheus Server(9090)로, Prometheus에서 Grafana Server(3000)로 화살표가 이어진다. Next와 Grafana의 3000에 빨간 표시와 함께 Next 서버 포트 변경 해야됨이라고 적혀 있다]({{ site.baseurl }}/assets/images/2026-12-23-project-server-structure.webp)
+
+파란 화살표는 **지표가 흘러가는 방향**이다. 요청은 반대로 Prometheus가 앱에, Grafana가 Prometheus에 보낸다.
 
 여기서 문제가 하나 보인다. **Next와 Grafana의 기본 포트가 둘 다 3000이다.** 같은 주소의 같은 포트는 한 프로세스만 쓸 수 있어서 둘을 함께 띄울 수 없다. 수업에서는 Next의 포트를 바꾸기로 했다.
 
