@@ -9,7 +9,7 @@ mermaid: true
 
 ## 들어가며 (Situation)
 
-지난 금요일([캡슐화와 추상화 글]({% post_url 2026-10-02-java-encapsulation-abstraction-console-game %}))까지는 "클래스를 어떻게 안전하게 설계하는가"를 배웠다. 오늘(자바 6일차)은 그 클래스를 **어떻게 메모리에 올리고, 하나만 만들고, 물려주고, 바꿔 끼우는가**로 넘어갔다. 오늘의 키워드는 네 가지다.
+지난 금요일([캡슐화와 추상화 글]({{ site.baseurl }}{% post_url 2026-10-02-java-encapsulation-abstraction-console-game %}))까지는 "클래스를 어떻게 안전하게 설계하는가"를 배웠다. 오늘(자바 6일차)은 그 클래스를 **어떻게 메모리에 올리고, 하나만 만들고, 물려주고, 바꿔 끼우는가**로 넘어갔다. 오늘의 키워드는 네 가지다.
 
 1. `static` (정적 멤버)
 2. 싱글톤 패턴 (eager / lazy)
@@ -33,7 +33,7 @@ mermaid: true
 
 ### 0. 금요일 복습 — 한계에서 한계로
 
-복습 내용은 "한계를 보완하며 이어진다"로 요약된다. 자세한 설명은 [지난 글]({% post_url 2026-10-02-java-encapsulation-abstraction-console-game %})에 있어서 여기서는 한 줄씩만 적는다.
+복습 내용은 "한계를 보완하며 이어진다"로 요약된다. 자세한 설명은 [지난 글]({{ site.baseurl }}{% post_url 2026-10-02-java-encapsulation-abstraction-console-game %})에 있어서 여기서는 한 줄씩만 적는다.
 
 | 개념 | 메모 한 줄 | 이어지는 한계 |
 |---|---|---|
@@ -113,7 +113,7 @@ flowchart LR
     O2 -. "StaticFieldTest.staticInt" .-> S
 ```
 
-"static 영역"이라는 칸은 [10/1 글]({% post_url 2026-10-01-java-reference-type-string-array-class %})에서 정리한 대로 **수업용 단순화**다. 공식 용어로는 Method Area에 클래스별 구조가 놓인다고 연결해서 이해하고 있고, 이 글에서도 그 이상은 단정하지 않는다. Oracle 튜토리얼의 표현은 이렇다.
+"static 영역"이라는 칸은 [10/1 글]({{ site.baseurl }}{% post_url 2026-10-01-java-reference-type-string-array-class %})에서 정리한 대로 **수업용 단순화**다. 공식 용어로는 Method Area에 클래스별 구조가 놓인다고 연결해서 이해하고 있고, 이 글에서도 그 이상은 단정하지 않는다. Oracle 튜토리얼의 표현은 이렇다.
 
 > Every instance of the class shares a class variable, which is in one fixed location in memory. — [Understanding Class Members](https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html)
 
@@ -135,7 +135,7 @@ Oracle 튜토리얼도 static 메소드는 "인스턴스를 만들지 않고 클
 
 이유는 JLS 8.4.3.2에 있다. static 메소드는 "특정 객체를 참조하지 않고 호출"되므로, 특정 객체를 가리키는 `this`와 `super`를 쓰면 컴파일 에러다. ([JLS 8.4.3.2 static Methods](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.3.2)) 인스턴스 필드는 **객체마다 하나씩** 있는데, static 메소드는 "어느 객체인지" 모르는 채 호출되니 어떤 객체의 필드를 읽어야 하는지 정할 수 없다. 앞의 출력표에서 `nonStaticint`가 `st1`은 1, `st2`는 0이었던 것을 떠올리면, "클래스에서 `nonStaticint`를 달라"는 요청은 답이 둘이라 성립하지 않는다.
 
-그래서 인스턴스 필드를 객체 없이 static 메소드에서 쓰면 컴파일 에러가 난다. [9/30 글]({% post_url 2026-09-30-java-method-call-and-object-allocation %})에서 "`main`이 `static`이라서 인스턴스 메소드를 호출하려면 `new`가 필요했다"고 정리한 것의 원리가 바로 이것이다.
+그래서 인스턴스 필드를 객체 없이 static 메소드에서 쓰면 컴파일 에러가 난다. [9/30 글]({{ site.baseurl }}{% post_url 2026-09-30-java-method-call-and-object-allocation %})에서 "`main`이 `static`이라서 인스턴스 메소드를 호출하려면 `new`가 필요했다"고 정리한 것의 원리가 바로 이것이다.
 
 수업 코드의 `increaseStatic()` 주석에도 같은 말이 있다. static 변수는 `this`를 쓰지 않고 `StaticFieldTest.staticInt`처럼 클래스명으로 접근한다.
 
@@ -285,7 +285,7 @@ eager는 필드 선언부에서 `new`를 하고, lazy는 필드를 비워 두었
 
 ### 4. 네이밍 — camelCase vs snake_case
 
-메모에 따르면 Java는 camel case(`total price` → `totalPrice`), Python은 snake case(`total_price`)다. 둘 다 **언어 문법이 아니라 관례**다. 자바의 관례는 [10/1 글]({% post_url 2026-10-01-java-reference-type-string-array-class %})에서 이미 연결한 [Oracle 명명 규칙](https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html)이다. 파이썬은 PEP 8이 "함수와 변수 이름은 소문자로 쓰고, 가독성을 위해 필요하면 밑줄로 단어를 구분한다"고 권장한다. ([PEP 8 - Function and Variable Names](https://peps.python.org/pep-0008/#function-and-variable-names)) 같은 이름을 쓰더라도 언어마다 어울리는 표기가 다르다는 점만 기억해 두려고 한다.
+메모에 따르면 Java는 camel case(`total price` → `totalPrice`), Python은 snake case(`total_price`)다. 둘 다 **언어 문법이 아니라 관례**다. 자바의 관례는 [10/1 글]({{ site.baseurl }}{% post_url 2026-10-01-java-reference-type-string-array-class %})에서 이미 연결한 [Oracle 명명 규칙](https://www.oracle.com/java/technologies/javase/codeconventions-namingconventions.html)이다. 파이썬은 PEP 8이 "함수와 변수 이름은 소문자로 쓰고, 가독성을 위해 필요하면 밑줄로 단어를 구분한다"고 권장한다. ([PEP 8 - Function and Variable Names](https://peps.python.org/pep-0008/#function-and-variable-names)) 같은 이름을 쓰더라도 언어마다 어울리는 표기가 다르다는 점만 기억해 두려고 한다.
 
 ### 5. 객체지향의 특징 — 3대인가 4대인가
 

@@ -9,7 +9,7 @@ mermaid: true
 
 ## 들어가며 (Situation)
 
-어제([static, 싱글톤, 상속, 다형성 글]({% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %}))까지는 클래스를 설계하고 물려주고 바꿔 끼우는 방법을 배웠다. 오늘(자바 7일차, 메모 제목은 "1007 컬렉션 / 제네릭")은 그렇게 만든 객체를 **여러 개 담는 방법**으로 넘어갔다. 오늘의 중심 개념은 세 가지다.
+어제([static, 싱글톤, 상속, 다형성 글]({{ site.baseurl }}{% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %}))까지는 클래스를 설계하고 물려주고 바꿔 끼우는 방법을 배웠다. 오늘(자바 7일차, 메모 제목은 "1007 컬렉션 / 제네릭")은 그렇게 만든 객체를 **여러 개 담는 방법**으로 넘어갔다. 오늘의 중심 개념은 세 가지다.
 
 1. **제네릭(Generic)**: 데이터 타입을 일반화해서 타입 안전성을 높인다. 와일드카드(`?`, `? extends`, `? super`)도 여기에 포함된다.
 2. **DTO**: 값만 운반하는 클래스를 만드는 암묵적인 규칙.
@@ -233,7 +233,7 @@ farm2.setAnimal(drunkenBunny);
 farm2.getAnimal().cry();
 ```
 
-`RabbitFarm<Bunny>`에는 `Rabbit`을 넣을 수 없지만(부모는 `Bunny`로 볼 수 없다) `DrunkenBunny`는 `Bunny`의 자식이라 넣을 수 있다. 실행하면 `farm2.getAnimal().cry()`가 `DrunkenBunny`의 울음소리(`바앙라ㅓㅇㄹㄹ...당,,ㄴ근,,,당..?근`)를 출력한다. 변수 타입은 `Bunny`인데 실행되는 것은 실제 객체의 메소드다. 어제 배운 [동적 바인딩]({% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %})이 제네릭 클래스 안에서도 그대로 일어난다.
+`RabbitFarm<Bunny>`에는 `Rabbit`을 넣을 수 없지만(부모는 `Bunny`로 볼 수 없다) `DrunkenBunny`는 `Bunny`의 자식이라 넣을 수 있다. 실행하면 `farm2.getAnimal().cry()`가 `DrunkenBunny`의 울음소리(`바앙라ㅓㅇㄹㄹ...당,,ㄴ근,,,당..?근`)를 출력한다. 변수 타입은 `Bunny`인데 실행되는 것은 실제 객체의 메소드다. 어제 배운 [동적 바인딩]({{ site.baseurl }}{% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %})이 제네릭 클래스 안에서도 그대로 일어난다.
 
 #### 2-5. 와일드카드 — Application02 분석
 
@@ -377,7 +377,7 @@ public class BookDTO {
 | 5 | setter | `setNo()` 등 | `private` 필드를 바꾸는 통로 |
 | 6 | `toString()` | `BookDTO{no=1, ...}` | 출력 시 주소값이 아니라 실제 값을 보기 위해 |
 
-이 규칙은 금요일에 배운 [캡슐화]({% post_url 2026-10-02-java-encapsulation-abstraction-console-game %})의 연장이다. 필드를 `private`으로 닫고 getter/setter로만 접근한다. 다만 **DTO에는 로직(행위)이 없다**는 점이 다르다. 메모의 "값, 기능으로 나눔"은 값을 가진 클래스(DTO)와 기능을 가진 클래스(예: 게임의 `GameManager` 같은 클래스)를 나눈다는 뜻으로 이해했다. 수업 코드에서 기능 클래스가 따로 있는 것은 이번 `chap04`에서는 확인하지 못했다.
+이 규칙은 금요일에 배운 [캡슐화]({{ site.baseurl }}{% post_url 2026-10-02-java-encapsulation-abstraction-console-game %})의 연장이다. 필드를 `private`으로 닫고 getter/setter로만 접근한다. 다만 **DTO에는 로직(행위)이 없다**는 점이 다르다. 메모의 "값, 기능으로 나눔"은 값을 가진 클래스(DTO)와 기능을 가진 클래스(예: 게임의 `GameManager` 같은 클래스)를 나눈다는 뜻으로 이해했다. 수업 코드에서 기능 클래스가 따로 있는 것은 이번 `chap04`에서는 확인하지 못했다.
 
 수업 주석의 "VO라 하기도 한다"는 말은 그대로 적어 둔다. VO(Value Object)와 DTO를 같다고 보는 설명도 있고 구분하는 설명도 있다고 알고 있는데, 공식 문서에서 정의를 확인하지 못했다. 이 글에서는 **수업에서 그렇게 소개했다**는 정도로만 쓰고 단정하지 않는다.
 
@@ -436,7 +436,7 @@ flowchart TD
 List list = new ArrayList();
 ```
 
-변수 타입은 인터페이스(`List`), `new`는 구현체(`ArrayList`)로 쓴다. 이 구조는 어제 [다형성]({% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %})에서 배운 "부모 타입 변수에 자식 객체를 넣는다"와 같다. 나중에 구현체만 바꿔도 `List`를 쓰는 코드는 그대로 둘 수 있다. (이 이점은 수업 코드에 `ArrayList` 외의 구현체가 없어서 직접 바꿔 보지는 못했고, 어제 배운 원리를 적용한 이해다.)
+변수 타입은 인터페이스(`List`), `new`는 구현체(`ArrayList`)로 쓴다. 이 구조는 어제 [다형성]({{ site.baseurl }}{% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %})에서 배운 "부모 타입 변수에 자식 객체를 넣는다"와 같다. 나중에 구현체만 바꿔도 `List`를 쓰는 코드는 그대로 둘 수 있다. (이 이점은 수업 코드에 `ArrayList` 외의 구현체가 없어서 직접 바꿔 보지는 못했고, 어제 배운 원리를 적용한 이해다.)
 
 #### 4-2. 제네릭 없는 List 실행해 보기
 
@@ -490,7 +490,7 @@ Collections.sort(strings); // 오름차순 정렬
 System.out.println("strings = " + strings); // strings = [a, b, c, d]
 ```
 
-`Collections.sort`를 객체 없이 `Collections.sort(...)`로 호출할 수 있는 이유는 `static` 메소드이기 때문이다. 어제 배운 [static 규칙]({% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %})이 JDK 클래스에서도 그대로 쓰인다.
+`Collections.sort`를 객체 없이 `Collections.sort(...)`로 호출할 수 있는 이유는 `static` 메소드이기 때문이다. 어제 배운 [static 규칙]({{ site.baseurl }}{% post_url 2026-10-06-java-static-singleton-inheritance-polymorphism %})이 JDK 클래스에서도 그대로 쓰인다.
 
 #### 4-4. DTO를 List에 담기
 

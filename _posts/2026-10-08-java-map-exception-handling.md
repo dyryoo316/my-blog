@@ -9,7 +9,7 @@ mermaid: true
 
 ## 들어가며 (Situation)
 
-어제([제네릭, DTO, List, Set 글]({% post_url 2026-10-07-java-generic-dto-list-set %}))는 List와 Set을 배웠고, 세 번째 컬렉션인 Map은 "다음에 학습"으로 남겨 뒀다. 오늘(자바 8일차)은 그 Map으로 시작해서 **예외 처리**로 넘어갔다. 오늘의 큰 줄기는 세 가지다.
+어제([제네릭, DTO, List, Set 글]({{ site.baseurl }}{% post_url 2026-10-07-java-generic-dto-list-set %}))는 List와 Set을 배웠고, 세 번째 컬렉션인 Map은 "다음에 학습"으로 남겨 뒀다. 오늘(자바 8일차)은 그 Map으로 시작해서 **예외 처리**로 넘어갔다. 오늘의 큰 줄기는 세 가지다.
 
 1. **Map**: 키-값 쌍으로 저장하는 컬렉션 (`HashMap`, `Properties`).
 2. **예외 처리**: `try - catch - finally`, `throw`/`throws`, 사용자 정의 예외.
